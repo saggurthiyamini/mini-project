@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Garden Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf3;
+    color: #29221e;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #251914;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #ffb347;
+    font-size: 25px;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar ul a {
+    text-decoration: none;
+    color: white;
+    transition: .3s;
+}
+
+.navbar ul a:hover {
+    color: #ffb347;
+}
+
+.nav-btn, .main-btn {
+    background: #e98b35;
+    color: white;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 30px;
+    display: inline-block;
+    transition: .3s;
+}
+
+.nav-btn:hover, .main-btn:hover {
+    background: #c96c1e;
+    transform: translateY(-3px);
+}
+
+/* HERO */
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    linear-gradient(90deg, rgba(25,15,10,.9), rgba(25,15,10,.25)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slide 1s ease;
+}
+
+.tag {
+    color: #e98b35;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #ffb347;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #eee;
+}
+
+/* ABOUT */
+.about {
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-img, .about-text {
+    flex: 1;
+}
+
+.about-img img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-text h2, .section-heading h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.about-text p {
+    line-height: 1.9;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* MENU */
+.menu {
+    padding: 90px 8%;
+    background: #f7eee4;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.13);
+}
+
+.food-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 22px;
+}
+
+.food-info h3 {
+    margin-bottom: 10px;
+}
+
+.food-info p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.food-info span {
+    color: #e98b35;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+/* SPECIAL OFFER */
+.offer {
+    padding: 90px 10%;
+    text-align: center;
+    background:
+    linear-gradient(rgba(30,15,8,.8),rgba(30,15,8,.8)),
+    url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400') center/cover;
+    color: white;
+}
+
+.offer h2 {
+    font-size: 48px;
+    margin: 15px;
+}
+
+.offer p {
+    margin-bottom: 25px;
+}
+
+/* BOOKING */
+.booking {
+    padding: 90px 10%;
+}
+
+.booking form {
+    max-width: 700px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.booking input, .booking select {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    width: 100%;
+}
+
+.booking input:focus, .booking select:focus {
+    border-color: #e98b35;
+}
+
+.booking button {
+    grid-column: span 2;
+    padding: 15px;
+    background: #e98b35;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.booking button:hover {
+    background: #c96c1e;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    padding: 65px 20px;
+    background: #f7eee4;
+    line-height: 2.2;
+}
+
+.contact h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: #251914;
+    color: white;
+    padding: 35px;
+    line-height: 2;
+}
+
+footer h2 {
+    color: #ffb347;
+}
+
+/* ANIMATION */
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .food-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar ul a {
+        font-size: 13px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .food-container {
+        grid-template-columns: 1fr;
+    }
+
+    .booking form {
+        grid-template-columns: 1fr;
+    }
+
+    .booking button {
+        grid-column: span 1;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav class="navbar">
+    <h2 class="logo">🍽 Spice Garden</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#booking" class="nav-btn">Book a Table</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="hero-content">
+    <span class="tag">WELCOME TO SPICE GARDEN</span>
+    <h1>Delicious Food<br>Made With <span>Love.</span></h1>
+    <p>Experience the taste of happiness with our freshly prepared dishes and unforgettable flavors.</p>
+    <a href="#menu" class="main-btn">Explore Menu →</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<div class="about-img">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant interior">
+</div>
+
+<div class="about-text">
+    <span class="tag">OUR STORY</span>
+    <h2>Good Food Brings<br>People Together.</h2>
+    <p>At Spice Garden, we believe every meal should be special. Our chefs prepare delicious food using fresh ingredients, traditional recipes and a touch of creativity.</p>
+    <a href="#menu" class="main-btn">Discover More</a>
+</div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+<div class="section-heading">
+    <span class="tag">OUR SPECIAL MENU</span>
+    <h2>Popular Dishes</h2>
+    <p>Freshly prepared, beautifully served.</p>
+</div>
+
+<div class="food-container">
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58bd?w=600" alt="Burger">
+        <div class="food-info">
+            <h3>Classic Burger</h3>
+            <p>Juicy burger with fresh vegetables.</p>
+            <span>₹199</span>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600" alt="Pizza">
+        <div class="food-info">
+            <h3>Italian Pizza</h3>
+            <p>Cheesy pizza with delicious toppings.</p>
+            <span>₹299</span>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600" alt="Biryani">
+        <div class="food-info">
+            <h3>Special Biryani</h3>
+            <p>Authentic aromatic Indian biryani.</p>
+            <span>₹249</span>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Veg Pizza">
+        <div class="food-info">
+            <h3>Veg Pizza</h3>
+            <p>Fresh vegetables and melted cheese.</p>
+            <span>₹229</span>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600" alt="Pasta">
+        <div class="food-info">
+            <h3>White Sauce Pasta</h3>
+            <p>Creamy pasta with special herbs.</p>
+            <span>₹189</span>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Dessert">
+        <div class="food-info">
+            <h3>Chocolate Dessert</h3>
+            <p>Sweet treats for your happiness.</p>
+            <span>₹149</span>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- OFFERS -->
+<section class="offer" id="offers">
+    <span class="tag">SPECIAL OFFER</span>
+    <h2>Get 20% OFF</h2>
+    <p>Enjoy delicious meals with our special weekend offer!</p>
+    <a href="#booking" class="main-btn">Grab Your Offer</a>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+<div class="section-heading">
+    <span class="tag">RESERVATION</span>
+    <h2>Book Your Table</h2>
+    <p>Reserve your seat for a wonderful dining experience.</p>
+</div>
+
+<form action="#" method="get">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <input type="date" required>
+    <input type="time" required>
+
+    <select required>
+        <option value="">Number of Guests</option>
+        <option>1 Person</option>
+        <option>2 Persons</option>
+        <option>3 Persons</option>
+        <option>4 Persons</option>
+        <option>5+ Persons</option>
+    </select>
+
+    <button type="submit">Reserve Now</button>
+</form>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Visit Spice Garden</h2>
+    <p>Good food, great moments and unforgettable memories.</p>
+    <p>📍 Hyderabad, Telangana</p>
+    <p>📞 +91 98765 43210</p>
+    <p>✉ spicegarden@example.com</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🍽 Spice Garden</h2>
+    <p>Made with ❤️ for food lovers.</p>
+    <p>© 2026 Spice Garden. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
